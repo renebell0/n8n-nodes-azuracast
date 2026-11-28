@@ -27,8 +27,10 @@ jobs:
       - run: npm whoami
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - run: npm dist-tag add @renebello/n8n-nodes-azuracast@${{ inputs.package_version }} ${{ inputs.npm_tag }}
+      - run: npm dist-tag add @renebello/n8n-nodes-azuracast@$PACKAGE_VERSION $NPM_TAG
         env:
+          PACKAGE_VERSION: ${{ inputs.package_version }}
+          NPM_TAG: ${{ inputs.npm_tag }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - run: npm view @renebello/n8n-nodes-azuracast dist-tags --json
 
